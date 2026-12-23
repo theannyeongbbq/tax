@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ขอใบกำกับภาษี | The Annyeong BBQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6f1;color:#2b211b;font:16px/1.5 -apple-system,"Noto Sans Thai",Sarabun,Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 18px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+h1{font-size:23px;line-height:1.3;margin:0}.sub{color:#6d5d52;margin:0 0 18px;font-size:15px}
+h2{font-size:17px;margin:28px 0 4px;padding-top:18px;border-top:1px solid #e4d8cb}
+label.f{display:block;margin-top:14px;font-weight:600;font-size:15px}
+.h{display:block;font-weight:400;color:#6d5d52;font-size:13.5px}
+input,textarea,select{width:100%;margin-top:5px;padding:12px;font:inherit;border:1px solid #bfae9f;border-radius:8px;background:#fff;color:inherit}
+textarea{min-height:84px;resize:vertical}:focus-visible{outline:3px solid #e2a06a;outline-offset:1px}
+.seg{display:flex;gap:8px;margin-top:6px}.seg label{flex:1;display:flex;align-items:center;gap:8px;padding:11px 10px;border:1px solid #bfae9f;border-radius:8px;background:#fff;font-weight:400}
+.seg input,.ck input{width:20px;height:20px;margin:0;flex:none;accent-color:#a63a1e}
+.bad{border-color:#b3261e!important;background:#fff6f5}.e{color:#b3261e;font-size:14px;margin:4px 0 0}.e:empty{display:none}
+button{font:inherit;cursor:pointer}#lang{border:1px solid #bfae9f;background:#fff;border-radius:8px;padding:7px 12px;font-size:14px;white-space:nowrap}
+#go{width:100%;margin-top:22px;padding:15px;border:0;border-radius:10px;background:#a63a1e;color:#fff;font-weight:700;font-size:17px}#go:disabled{opacity:.6}
+.ck{display:flex;gap:10px;margin-top:22px;font-size:14px;color:#4c3f36}#pv{max-width:100%;max-height:260px;border-radius:8px;margin-top:10px;display:none}
+#done{display:none;padding-top:36px}#done h1{margin-bottom:10px}[hidden]{display:none!important}
+</style></head><body><main>
+<form id="fm" novalidate>
+<header><h1 data-t="title"></h1><button type="button" id="lang">English</button></header>
+<p class="sub" data-t="sub"></p>
+<label class="f"><span data-t="b"></span><select id="b"></select></label><p class="e" id="e_b"></p>
+<h2 data-t="s1"></h2>
+<label class="f"><span data-t="img"></span><span class="h" data-t="imgh"></span><input type="file" id="img" accept="image/*"></label><img id="pv" alt=""><p class="e" id="e_img"></p>
+<label class="f"><span data-t="rno"></span><span class="h" data-t="rnoh"></span><input id="rno" inputmode="text" placeholder="20261222-10027" autocomplete="off"></label><p class="e" id="e_rno"></p>
+<label class="f"><span data-t="amt"></span><span class="h" data-t="amth"></span><input id="amt" inputmode="decimal" placeholder="2,047" autocomplete="off"></label><p class="e" id="e_amt"></p>
+<h2 data-t="s2"></h2>
+<div class="seg"><label><input type="radio" name="type" value="company" checked><span data-t="co"></span></label><label><input type="radio" name="type" value="person"><span data-t="pe"></span></label></div>
+<label class="f"><span id="nameL"></span><input id="name" autocomplete="organization"></label><p class="e" id="e_name"></p>
+<label class="f"><span data-t="tax"></span><input id="tax" inputmode="numeric" autocomplete="off"></label><p class="e" id="e_tax"></p>
+<div id="brw"><div class="seg" style="margin-top:14px"><label><input type="radio" name="hq" value="1" checked><span data-t="hq"></span></label><label><input type="radio" name="hq" value="0"><span data-t="sub2"></span></label></div>
+<label class="f" id="brn" hidden><span data-t="br"></span><input id="br" inputmode="numeric" maxlength="5" placeholder="00001"></label><p class="e" id="e_br"></p></div>
+<label class="f"><span data-t="addr"></span><textarea id="addr" autocomplete="street-address"></textarea></label><p class="e" id="e_addr"></p>
+<label class="f"><span data-t="zip"></span><input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label><p class="e" id="e_zip"></p>
+<h2 data-t="s3"></h2>
+<label class="f"><span data-t="email"></span><input id="email" type="email" autocomplete="email" autocapitalize="off"></label><p class="e" id="e_email"></p>
+<label class="f"><span data-t="email2"></span><input id="email2" type="email" autocomplete="off" autocapitalize="off"></label><p class="e" id="e_email2"></p>
+<label class="f"><span data-t="tel"></span><input id="tel" type="tel" autocomplete="tel"></label>
+<label class="ck"><input type="checkbox" id="ok"><span data-t="ok"></span></label><p class="e" id="e_ok"></p>
+<button id="go" data-t="go"></button><p class="e" id="e_top" role="alert"></p>
+</form>
+<section id="done" tabindex="-1"><h1 data-t="dt"></h1><p id="dm"></p><p class="sub" id="di"></p></section>
+</main><script>
+var API='https://script.google.com/macros/s/AKfycbxRvQStg9BMaV1vEeV6ZuSk9EXqLS27Iy1mJSc3Y8uyHkmoQtKc1sQhrnAPUuKhEM3i/exec',BR=[{"id": "1", "th": "The Nine ติวานนท์", "en": "The Nine Tiwanon"}, {"id": "2", "th": "Tonsak Corner สนามบินน้ำ", "en": "Tonsak Corner"}, {"id": "3", "th": "Paradise Park ศรีนครินทร์", "en": "Paradise Park"}, {"id": "4", "th": "Big C เพชรเกษม", "en": "Big C Phetkasem"}, {"id": "5", "th": "Century The Movie Plaza อ่อนนุช", "en": "Century On Nut"}],PRE=(/[?&]b=([1-5])/.exec(location.search)||[])[1]||'',L='th',IMG='';
+var T={th:{title:'ขอใบกำกับภาษีเต็มรูป',sub:'กรอกข้อมูลให้ครบ เราจะส่ง e-Tax Invoice ไปทางอีเมลครับ',b:'สาขาที่ใช้บริการ',pick:'เลือกสาขา',s1:'ใบเสร็จของร้าน',img:'รูปใบเสร็จ',imgh:'ถ่ายให้เห็นเลขที่ใบเสร็จและยอดเงินชัดเจน',rno:'เลขที่ใบเสร็จ',rnoh:'ดูที่บรรทัด Receipt #',amt:'ยอดเงินรวม (บาท)',amth:'ดูที่บรรทัด Amount Due',s2:'ข้อมูลผู้ซื้อ',co:'บริษัท / นิติบุคคล',pe:'บุคคลธรรมดา',nc:'ชื่อบริษัท (ตามหนังสือรับรอง)',np:'ชื่อ-นามสกุล',tax:'เลขประจำตัวผู้เสียภาษี 13 หลัก',hq:'สำนักงานใหญ่',sub2:'สาขา',br:'รหัสสาขา 5 หลัก',addr:'ที่อยู่ (ไม่ต้องใส่รหัสไปรษณีย์)',zip:'รหัสไปรษณีย์',s3:'รับเอกสารทางอีเมล',email:'อีเมล',email2:'ยืนยันอีเมลอีกครั้ง',tel:'เบอร์โทร (ไม่บังคับ)',ok:'ยืนยันว่าข้อมูลถูกต้อง และยินยอมให้ร้านใช้ข้อมูลนี้เพื่อออกและจัดส่งใบกำกับภาษี',go:'ส่งคำขอ',wait:'กำลังส่ง...',dt:'รับคำขอแล้วครับ',dm:'หลังตรวจสอบใบเสร็จแล้ว จะส่งใบกำกับภาษีไปที่ ',di:'เลขที่คำขอ ',other:'English',
+e:{b:'กรุณาเลือกสาขา',img:'กรุณาแนบรูปใบเสร็จ',rno:'เลขที่ใบเสร็จไม่ถูกต้อง ตัวอย่าง 20261222-10027',amt:'กรุณากรอกยอดเงินเป็นตัวเลข',name:'กรุณากรอกชื่อ',tax:'เลขประจำตัวผู้เสียภาษีไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง',br:'กรุณากรอกรหัสสาขา 5 หลัก',addr:'กรุณากรอกที่อยู่ให้ครบ',zip:'กรุณากรอกรหัสไปรษณีย์ 5 หลัก',email:'อีเมลไม่ถูกต้อง',email2:'อีเมลทั้งสองช่องไม่ตรงกัน',ok:'กรุณากดยืนยัน',dup:'ใบเสร็จนี้ส่งคำขอแล้ว หากต้องการแก้ไข กรุณาแจ้งพนักงาน',busy:'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง',fix:'กรุณาตรวจสอบช่องที่มีสีแดง'}},
+en:{title:'Request a full tax invoice',sub:'Fill in your details and we will email you an e-Tax Invoice.',b:'Branch you visited',pick:'Select a branch',s1:'Our receipt',img:'Photo of the receipt',imgh:'Make sure the receipt number and total are readable',rno:'Receipt number',rnoh:'On the line "Receipt #"',amt:'Total (baht)',amth:'On the line "Amount Due"',s2:'Buyer details',co:'Company',pe:'Individual',nc:'Registered company name',np:'Full name',tax:'13-digit tax ID',hq:'Head office',sub2:'Branch',br:'5-digit branch code',addr:'Address (without postal code)',zip:'Postal code',s3:'Where to send it',email:'Email',email2:'Confirm email',tel:'Phone (optional)',ok:'I confirm these details are correct and agree to their use for issuing and sending the tax invoice.',go:'Send request',wait:'Sending...',dt:'Request received',dm:'Once we have checked the receipt, the tax invoice will be sent to ',di:'Request number ',other:'ภาษาไทย',
+e:{b:'Select a branch',img:'Attach a photo of the receipt',rno:'Receipt number is not valid. Example: 20261222-10027',amt:'Enter the total as a number',name:'Enter the name',tax:'This tax ID is not valid. Please check it again',br:'Enter the 5-digit branch code',addr:'Enter the full address',zip:'Enter the 5-digit postal code',email:'Email is not valid',email2:'The two emails do not match',ok:'Please tick to confirm',dup:'This receipt has already been submitted. Ask our staff if you need a change.',busy:'Could not send. Please try again.',fix:'Please check the fields marked in red'}}};
+function $(i){return document.getElementById(i)}
+function rad(n){return document.querySelector('input[name='+n+']:checked').value}
+function paint(){var t=T[L];document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(function(x){x.textContent=t[x.dataset.t]});$('lang').textContent=t.other;var v=$('b').value||PRE;$('b').innerHTML='';$('b').add(new Option(t.pick,''));BR.forEach(function(x){$('b').add(new Option(x[L],x.id))});$('b').value=v;kind();document.querySelectorAll('.e').forEach(function(x){if(x.dataset.c)x.textContent=t.e[x.dataset.c]})}
+function kind(){var p=rad('type')==='person';$('nameL').textContent=T[L][p?'np':'nc'];$('brw').hidden=p;$('brn').hidden=rad('hq')==='1'}
+function err(f,c){var p=$('e_'+f);p.dataset.c=c||'';p.textContent=c?T[L].e[c]:'';if($(f))$(f).classList.toggle('bad',!!c)}
+function taxOk(s){if(!/^\d{13}$/.test(s))return false;for(var i=0,n=0;i<12;i++)n+=s[i]*(13-i);return (11-n%11)%10==s[12]}
+$('lang').onclick=function(){L=L==='th'?'en':'th';paint()};
+document.querySelectorAll('input[type=radio]').forEach(function(x){x.onchange=kind});
+$('fm').addEventListener('input',function(e){if($('e_'+e.target.id))err(e.target.id,'')});
+$('img').onchange=function(){var f=this.files[0];IMG='';$('pv').style.display='none';if(!f)return;var u=URL.createObjectURL(f),m=new Image();m.onload=function(){var k=Math.min(1,1800/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=Math.round(m.width*k);c.height=Math.round(m.height*k);c.getContext('2d').drawImage(m,0,0,c.width,c.height);IMG=c.toDataURL('image/jpeg',.82);$('pv').src=IMG;$('pv').style.display='block';err('img','');URL.revokeObjectURL(u)};m.onerror=function(){err('img','img')};m.src=u};
+$('fm').onsubmit=function(ev){ev.preventDefault();var d={b:$('b').value,type:rad('type'),name:$('name').value.trim(),tax:$('tax').value.replace(/\D/g,''),br:rad('hq')==='1'?'00000':$('br').value.trim(),addr:$('addr').value.trim(),zip:$('zip').value.trim(),email:$('email').value.trim().toLowerCase(),tel:$('tel').value.trim(),rno:$('rno').value.replace(/\s/g,''),amt:$('amt').value.replace(/[,\s฿]/g,''),img:IMG};
+var bad={b:!d.b,img:!IMG,rno:!/^20\d{6}-\d{3,8}$/.test(d.rno),amt:!(+d.amt>0),name:d.name.length<2,tax:!taxOk(d.tax),br:d.type==='company'&&!/^\d{5}$/.test(d.br),addr:d.addr.length<8,zip:!/^\d{5}$/.test(d.zip),email:!/^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/.test(d.email),email2:$('email2').value.trim().toLowerCase()!==d.email,ok:!$('ok').checked},first='';
+Object.keys(bad).forEach(function(k){err(k,bad[k]?k:'');if(bad[k]&&!first)first=k});err('top',first?'fix':'');if(first){$(first).focus();$(first).scrollIntoView({block:'center'});return}
+$('go').disabled=true;$('go').textContent=T[L].wait;
+function fail(c){$('go').disabled=false;$('go').textContent=T[L].go;if($(c)&&$('e_'+c)){err(c,c);$(c).focus();err('top','fix')}else err('top',c)}
+fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(x){return x.json()}).then(function(r){if(!r||r.err)return fail(r?r.err:'busy');$('fm').style.display='none';$('done').style.display='block';$('dm').textContent=T[L].dm+r.email;$('di').textContent=T[L].di+r.ok;$('done').focus();scrollTo(0,0)}).catch(function(){fail('busy')})};
+paint();
+</script></body></html>
